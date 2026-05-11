@@ -1,0 +1,61 @@
+<section class="min-h-screen pt-28 pb-20">
+  <div class="max-w-7xl mx-auto px-6">
+    <h2
+      class="text-4xl md:text-5xl mb-4 fade-up"
+      style="font-family: &quot;Instrument Serif&quot;, serif"
+      appFadeIn
+    >
+      Projects
+    </h2>
+    <p class="text-emerald-400 text-sm mb-8 fade-up" appFadeIn>
+      See what I did
+    </p>
+
+    <!-- Filter -->
+    <div class="flex flex-wrap gap-3 mb-12 fade-up" appFadeIn>
+      <button
+        (click)="filter('all')"
+        [ngClass]="
+          activeFilter === 'all'
+            ? 'bg-emerald-400 text-black'
+            : 'bg-white/[0.03] text-neutral-400 border border-white/5 hover:border-emerald-400/20'
+        "
+        class="px-5 py-2 rounded-full text-sm font-medium transition-all"
+      >
+        everyone
+      </button>
+      <button
+        *ngFor="let cat of categories"
+        (click)="filter(cat.key)"
+        [ngClass]="
+          activeFilter === cat.key
+            ? 'bg-emerald-400 text-black'
+            : 'bg-white/[0.03] text-neutral-400 border border-white/5 hover:border-emerald-400/20'
+        "
+        class="px-5 py-2 rounded-full text-sm font-medium transition-all"
+      >
+        {{ cat.label }}
+      </button>
+    </div>
+
+    <!--Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <app-project-card
+        *ngFor="let project of filteredProjects"
+        [title]="project.title"
+        [description]="project.description"
+        [image]="project.image"
+        [tags]="project.tags"
+        [link]="project.link"
+      >
+      </app-project-card>
+    </div>
+
+    <div
+      *ngIf="filteredProjects.length === 0"
+      class="text-center py-20 text-neutral-500"
+    >
+      There are currently no projects in this section
+    </div>
+  </div>
+</section>

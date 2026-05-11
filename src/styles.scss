@@ -1,0 +1,62 @@
+/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+
+body {
+  background: #050505;
+  color: #fff;
+  font-family: "Inter", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #34d399;
+  border-radius: 3px;
+}
+
+// Skill Bar Animation
+@keyframes fillBar {
+  from {
+    width: 0%;
+  }
+}
+.skill-bar-fill {
+  animation: fillBar 1.5s ease-out forwards;
+}
+
+// Scroll Animations
+.fade-right {
+  opacity: 0;
+  transform: translateX(60px);
+  transition: all 0.7s ease-out;
+}
+.fade-left {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: all 0.7s ease-out;
+}
+.fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.7s ease-out;
+}
+.fade-right.visible,
+.fade-left.visible,
+.fade-up.visible {
+  opacity: 1;
+  transform: translate(0);
+}
+
+// Typed.js Cursor
+.typed-cursor {
+  color: #34d399;
+  font-weight: 100;
+}

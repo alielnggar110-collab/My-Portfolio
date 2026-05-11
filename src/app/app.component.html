@@ -1,0 +1,6 @@
+<app-spinner *ngIf="spinnerService.loading$ | async"></app-spinner>
+<app-navbar></app-navbar>
+<main>
+  <router-outlet></router-outlet>
+</main>
+<app-footer></app-footer>

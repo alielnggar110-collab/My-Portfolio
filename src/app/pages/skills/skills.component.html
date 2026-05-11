@@ -1,0 +1,21 @@
+<section class="min-h-screen pt-28 pb-20">
+  <div class="max-w-7xl mx-auto px-6">
+    <h2 class="text-4xl md:text-5xl mb-4 fade-up" style="font-family:'Instrument Serif',serif" appFadeIn>Skills</h2>
+    <p class="text-emerald-400 text-sm mb-16 fade-up" appFadeIn>The tools and techniques I work with</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div *ngFor="let cat of categories" class="bg-white/[0.03] border border-white/5 p-8 border border-white/5 rounded-2xl overflow-hidden hover:border-emerald-700 transition-all duration-500 hover:-translate-y-1.5" appFadeIn>
+        <div class="w-12 h-12 rounded-xl bg-emerald-400/10 flex items-center justify-center mb-5">
+          <i [class]="cat.icon" class="text-emerald-400 text-xl"></i>
+        </div>
+        <h3 class="text-xl font-medium mb-4">{{ cat.title }}</h3>
+        <ul class="space-y-3">
+          <li *ngFor="let item of cat.items" class="flex items-center gap-3 text-neutral-400 text-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 flex-shrink-0"></span>
+            {{ item }}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
